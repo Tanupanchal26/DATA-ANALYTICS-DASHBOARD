@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tanya Panchal | Data Analyst</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#fdf8f7;color:#6B403C;font-family:'Georgia',serif;font-size:16px;line-height:1.7}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#fdf8f7}
+::-webkit-scrollbar-thumb{background:#EBAEE6;border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:22px 8%;display:flex;justify-content:center;align-items:center;background:rgba(253,248,247,0.88);backdrop-filter:blur(16px);border-bottom:1px solid #EBAEE6}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:#FF857A;text-decoration:none;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-family:'Segoe UI',sans-serif}
+.nav-links a:hover{color:#6B403C}
+
+/* SECTIONS */
+section{padding:110px 8%}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #EBAEE6;background:linear-gradient(160deg,#fdf8f7 50%,rgba(173,235,179,0.15) 100%);padding:0 8%}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;max-width:1200px}
+.hero-img-side{display:flex;align-items:center;justify-content:flex-start;background:#fdf8f7;border-radius:20px}
+.hero-img-side img{width:100%;max-width:600px;height:680px;border-radius:20px;object-fit:cover;background:#fdf8f7;mix-blend-mode:multiply;filter:brightness(1.02) contrast(1.02)}
+.hero-content{max-width:560px;text-align:left}
+h1{font-size:clamp(2.8rem,5vw,5rem);font-weight:400;line-height:1.05;margin-bottom:20px;letter-spacing:-1px;color:#6B403C;font-family:'Georgia',serif}
+.hero-role{font-size:.82rem;color:#FF857A;margin-bottom:20px;letter-spacing:3px;text-transform:uppercase;font-family:'Segoe UI',sans-serif}
+.hero-desc{color:#a07070;max-width:460px;margin:0 0 44px;font-size:.95rem;line-height:1.8}
+.btn-group{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-start}
+.btn-primary{padding:13px 32px;background:#6B403C;color:#fdf8f7;border:none;border-radius:2px;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:.3s;font-family:'Segoe UI',sans-serif}
+.btn-primary:hover{background:#FF857A}
+.btn-outline{padding:13px 32px;background:transparent;color:#6B403C;border:1px solid #EBAEE6;border-radius:2px;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:.3s;font-family:'Segoe UI',sans-serif}
+.btn-outline:hover{background:rgba(235,174,230,0.15);border-color:#FF857A}
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-content{text-align:center;max-width:100%}
+  .btn-group{justify-content:center}
+  .hero-img-side img{max-width:280px;height:320px}
+}
+
+/* SECTION LABELS */
+.section-label{font-size:.72rem;color:#ADEBB3;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;font-family:'Segoe UI',sans-serif}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:400;margin-bottom:32px;letter-spacing:-.5px;color:#6B403C}
+
+/* SKILLS */
+#skills{border-bottom:1px solid #EBAEE6;background:#fdf8f7}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:48px}
+.skill-card{padding:28px 22px;background:rgba(255,255,255,0.6);border:1px solid #EBAEE6;border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 2px 16px rgba(255,133,122,0.06);transition:transform .3s,box-shadow .3s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(235,174,230,0.2)}
+.skill-icon{margin-bottom:14px}
+.skill-name{font-size:.85rem;font-weight:400;color:#6B403C;letter-spacing:1px;font-family:'Segoe UI',sans-serif}
+
+/* PORTFOLIO */
+#portfolio{border-bottom:1px solid #EBAEE6;background:linear-gradient(180deg,#fdf8f7 0%,rgba(173,235,179,0.08) 100%)}
+.portfolio-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-top:48px}
+.project-card{background:rgba(255,255,255,0.55);border:1px solid #EBAEE6;border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 4px 24px rgba(255,133,122,0.07);overflow:hidden;transition:transform .35s,box-shadow .35s}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(235,174,230,0.18)}
+.project-img{width:100%;height:500px;object-fit:fill;display:block;transition:transform .4s}
+.project-card:hover .project-img{transform:scale(1.02)}
+.project-img-placeholder{width:100%;height:260px;background:rgba(173,235,179,0.1);border-bottom:1px solid #EBAEE6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ADEBB3;font-size:.8rem;gap:10px;font-family:'Segoe UI',sans-serif}
+.project-img-placeholder span{font-size:2rem}
+.project-body{padding:28px 28px 32px}
+.project-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tool-badge{padding:4px 12px;border:1px solid #EBAEE6;border-radius:20px;font-size:.72rem;color:#FF857A;background:rgba(235,174,230,0.12);font-family:'Segoe UI',sans-serif;letter-spacing:.5px}
+.project-title{font-size:1.1rem;font-weight:400;margin-bottom:10px;color:#6B403C;font-family:'Georgia',serif}
+.project-desc{color:#a07070;font-size:.88rem;line-height:1.75;margin-bottom:16px}
+.project-impact{border-left:2px solid #ADEBB3;padding-left:16px;margin-bottom:22px}
+.project-impact p{font-size:.83rem;color:#a07070;line-height:1.7;font-style:italic}
+.btn-view{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:#FF857A;text-decoration:none;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #EBAEE6;padding-bottom:2px;transition:.2s;font-family:'Segoe UI',sans-serif}
+.btn-view:hover{color:#6B403C;border-color:#FF857A}
+
+/* CONTACT */
+#contact{text-align:center;background:#fdf8f7}
+.contact-inner{max-width:520px;margin:0 auto}
+.contact-inner p{color:#a07070;margin-bottom:44px;font-size:.95rem;line-height:1.8}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact-link{padding:12px 28px;border:1px solid #EBAEE6;border-radius:2px;color:#FF857A;text-decoration:none;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;transition:.3s;font-family:'Segoe UI',sans-serif;background:rgba(255,255,255,0.5)}
+.contact-link:hover{border-color:#FF857A;color:#6B403C;background:rgba(173,235,179,0.15)}
+
+/* FOOTER */
+footer{text-align:center;padding:28px;border-top:1px solid #EBAEE6;color:#ADEBB3;font-size:.78rem;letter-spacing:1px;font-family:'Segoe UI',sans-serif}
+
+/* FADE IN */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .portfolio-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  nav{padding:18px 5%}
+  section{padding:80px 5%}
+  .nav-links{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-img-side">
+      <img src="HOME.png" alt="Tanya Panchal"/>
+    </div>
+    <div class="hero-content">
+      <h1>Tanya<br/>Panchal.</h1>
+      <p class="hero-role">Data Analyst · Business Intelligence · Dashboard Specialist</p>
+      <p class="hero-desc">I turn raw data into clear, actionable insights that drive real business decisions.</p>
+      <div class="btn-group">
+        <a href="#portfolio" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label fade-up">Expertise</div>
+  <h2 class="section-title fade-up">Skills & Technologies</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 256 255" xmlns="http://www.w3.org/2000/svg"><path d="M126.9 0C62.2 0 66 28.3 66 28.3V57h62v9H41S0 61.4 0 127.5c0 66 36.5 63.7 36.5 63.7H57v-30.6s-1.1-36.5 35.9-36.5h61.8s34.7.6 34.7-33.5V34.7S194.9 0 126.9 0zm-34.4 19.9c6.2 0 11.2 5 11.2 11.2s-5 11.2-11.2 11.2-11.2-5-11.2-11.2 5-11.2 11.2-11.2z" fill="#ADEBB3"/><path d="M129.1 254.8c64.7 0 60.9-28.3 60.9-28.3V198h-62v-9h87s41 4.6 41-61.5c0-66-36.5-63.7-36.5-63.7H199v30.6s1.1 36.5-35.9 36.5h-61.8S67.6 130.3 67.6 164.4v56.9s-5.3 33.5 61.5 33.5zm34.4-19.9c-6.2 0-11.2-5-11.2-11.2s5-11.2 11.2-11.2 11.2 5 11.2 11.2-5 11.2-11.2 11.2z" fill="#FF857A"/></svg></div><div class="skill-name">Python</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3" stroke="#EBAEE6" stroke-width="1.5"/><path d="M3 5v4c0 1.657 4.03 3 9 3s9-1.343 9-3V5" stroke="#EBAEE6" stroke-width="1.5"/><path d="M3 9v4c0 1.657 4.03 3 9 3s9-1.343 9-3V9" stroke="#EBAEE6" stroke-width="1.5"/><path d="M3 13v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4" stroke="#EBAEE6" stroke-width="1.5"/></svg></div><div class="skill-name">SQL</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="12" width="4" height="10" rx="1" fill="#ADEBB3"/><rect x="8" y="7" width="4" height="15" rx="1" fill="#FF857A"/><rect x="14" y="3" width="4" height="19" rx="1" fill="#6B403C"/><rect x="20" y="9" width="2" height="13" rx="1" fill="#EBAEE6"/></svg></div><div class="skill-name">Power BI</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 2h2v5h-2zM11 17h2v5h-2zM2 11h5v2H2zM17 11h5v2h-5zM5.64 5.64l1.41 1.41-3.54 3.54-1.41-1.41zM18.36 18.36l1.41 1.41-3.54 3.54-1.41-1.41zM5.64 18.36l-1.41-1.41 3.54-3.54 1.41 1.41zM18.36 5.64l-1.41-1.41 3.54-3.54 1.41 1.41z" fill="#FF857A"/></svg></div><div class="skill-name">Tableau</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#ADEBB3" stroke-width="1.5"/><path d="M3 9h18M3 15h18M9 3v18" stroke="#ADEBB3" stroke-width="1.5"/><path d="M13 12l2 3M15 12l-2 3" stroke="#FF857A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="skill-name">Excel</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18M3 12h12M3 18h8" stroke="#EBAEE6" stroke-width="1.5" stroke-linecap="round"/><circle cx="19" cy="17" r="3" stroke="#FF857A" stroke-width="1.5"/><path d="M21.5 19.5l1.5 1.5" stroke="#FF857A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="skill-name">Data Cleaning</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#EBAEE6" stroke-width="1.5"/><path d="M3 17l4-5 4 3 4-6 4 4" stroke="#ADEBB3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="skill-name">Visualization</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="14" r="2" stroke="#FF857A" stroke-width="1.5"/><circle cx="12" cy="8" r="2" stroke="#ADEBB3" stroke-width="1.5"/><circle cx="17" cy="16" r="2" stroke="#EBAEE6" stroke-width="1.5"/><circle cx="4" cy="19" r="1.5" stroke="#FF857A" stroke-width="1.2"/><circle cx="20" cy="5" r="1.5" stroke="#ADEBB3" stroke-width="1.2"/></svg></div><div class="skill-name">Statistics</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3" stroke="#6B403C" stroke-width="1.5"/><circle cx="4" cy="6" r="2" stroke="#FF857A" stroke-width="1.5"/><circle cx="20" cy="6" r="2" stroke="#ADEBB3" stroke-width="1.5"/><circle cx="4" cy="18" r="2" stroke="#EBAEE6" stroke-width="1.5"/><circle cx="20" cy="18" r="2" stroke="#FF857A" stroke-width="1.5"/><path d="M6 7l4.5 4M18 7l-4.5 4M6 17l4.5-4M18 17l-4.5-4" stroke="#EBAEE6" stroke-width="1.2"/></svg></div><div class="skill-name">ML Basics</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 20h20M6 20V10M10 20V4M14 20V8M18 20V13" stroke="#ADEBB3" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="skill-name">Business Analytics</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#FF857A" stroke-width="1.5"/><path d="M12 3c-2.5 3-2.5 6 0 9s2.5 6 0 9" stroke="#EBAEE6" stroke-width="1.5"/><path d="M3 12h18" stroke="#ADEBB3" stroke-width="1.5"/><path d="M4.5 7.5h15M4.5 16.5h15" stroke="#FF857A" stroke-width="1" stroke-dasharray="2 2"/></svg></div><div class="skill-name">Jupyter Notebook</div></div>
+    <div class="skill-card fade-up"><div class="skill-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#EBAEE6" stroke-width="1.5"/><path d="M8 12l2.5 2.5L16 9" stroke="#ADEBB3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8h3M6 12h2M6 16h3" stroke="#FF857A" stroke-width="1" stroke-linecap="round"/></svg></div><div class="skill-name">Google Colab</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+
+  <h2 class="section-title fade-up">Projects</h2>
+  <div class="portfolio-grid">
+
+    <div class="project-card fade-up">
+      <div class="project-img-placeholder"><span>📊</span>Add project1.png</div>
+      <div class="project-body">
+        <div class="project-tools"><span class="tool-badge">Power BI</span><span class="tool-badge">SQL</span><span class="tool-badge">Excel</span></div>
+        <div class="project-title">Sales Performance Dashboard</div>
+        <div class="project-desc">Executive dashboard tracking revenue, regional performance, and YoY growth across 12 product categories with drill-through capabilities.</div>
+        <div class="project-impact"><p>Reduced reporting time by 70% and enabled real-time decision-making for the sales leadership team.</p></div>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-img-placeholder"><span>📉</span>Add project2.png</div>
+      <div class="project-body">
+        <div class="project-tools"><span class="tool-badge">Python</span><span class="tool-badge">Tableau</span><span class="tool-badge">Pandas</span></div>
+        <div class="project-title">Customer Churn Analysis</div>
+        <div class="project-desc">End-to-end churn prediction pipeline with cohort analysis, behavioral segmentation, and an interactive Tableau dashboard for retention strategy.</div>
+        <div class="project-impact"><p>Identified top 3 churn drivers, enabling targeted campaigns that improved retention by 22%.</p></div>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-img-placeholder"><span>🏪</span>Add project3.png</div>
+      <div class="project-body">
+        <div class="project-tools"><span class="tool-badge">SQL</span><span class="tool-badge">Power BI</span><span class="tool-badge">DAX</span></div>
+        <div class="project-title">Retail Inventory Intelligence</div>
+        <div class="project-desc">Automated inventory tracking with demand forecasting, stockout alerts, and supplier performance KPIs built on a live SQL data warehouse.</div>
+        <div class="project-impact"><p>Reduced overstock costs by 35% and eliminated critical stockouts across 5 warehouse locations.</p></div>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-img-placeholder"><span>💰</span>Add project4.png</div>
+      <div class="project-body">
+        <div class="project-tools"><span class="tool-badge">Python</span><span class="tool-badge">Excel</span><span class="tool-badge">Statistics</span></div>
+        <div class="project-title">Financial KPI Analytics</div>
+        <div class="project-desc">Comprehensive financial analytics covering P&L trends, budget variance analysis, and cash flow forecasting with automated monthly refresh.</div>
+        <div class="project-impact"><p>Delivered CFO-ready insights 5x faster, supporting $2M+ budget allocation decisions.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label fade-up">Contact</div>
+    <h2 class="section-title fade-up">Let's Connect</h2>
+    <p class="fade-up">Open to full-time roles, freelance projects, and collaborations in Data Analytics & Business Intelligence.</p>
+    <div class="contact-links fade-up">
+      <a href="mailto:panchaltanya32@gmail.com" class="contact-link">Email</a>
+      <a href="https://www.linkedin.com/in/tanya-panchal-142192322/" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://github.com/Tanupanchal26" target="_blank" class="contact-link">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Tanya Panchal</footer>
+
+<script>
+// Always scroll to top on load
+window.onbeforeunload = () => window.scrollTo(0,0);
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+}, {threshold: 0.15});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+
+// Auto-load project images
+['project1','project2','project3','project4'].forEach((name, i) => {
+  const placeholder = document.querySelectorAll('.project-img-placeholder')[i];
+  if(!placeholder) return;
+  ['png','jpg','jpeg'].forEach(ext => {
+    const img = new Image();
+    img.onload = () => {
+      img.className = 'project-img';
+      img.style.width = '100%';
+      img.style.height = 'auto';
+      img.style.display = 'block';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'project-img-wrapper';
+      wrapper.appendChild(img);
+      placeholder.replaceWith(wrapper);
+    };
+    img.src = `${name}.${ext}`;
+  });
+});
+</script>
+</body>
+</html>
